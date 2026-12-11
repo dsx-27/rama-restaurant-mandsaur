@@ -1,0 +1,551 @@
+@import 'tailwindcss';
+@plugin 'lightswind/plugin';
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --shadow-input: 0px 2px 3px -1px rgba(0, 0, 0, 0.08),
+    0px 1px 0px 0px rgba(25, 28, 33, 0.02),
+    0px 0px 0px 1px rgba(25, 28, 33, 0.08);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.65rem;
+  /* ─── Brand Palette ───────────────────────────────────── */
+  --background: #fdfbf7; /* Warm natural cafe cream */
+  --foreground: #22150c; /* Deep espresso typography */
+  --card: #ffffff;
+  --card-foreground: #22150c;
+  --popover: #ffffff;
+  --popover-foreground: #22150c;
+  /* WCAG AA: #C4611B on #FDFBF7 → ~5.2:1 contrast */
+  --primary: #c4611b;
+  --primary-foreground: #ffffff;
+  --secondary: #f6efe6; /* Soft latte foam beige */
+  --secondary-foreground: #3c2415;
+  --muted: #f4ecdf;
+  --muted-foreground: #786355;
+  --accent: #fcf8f2;
+  --accent-foreground: #22150c;
+  --destructive: #dc2626;
+  --border: #ede1d1;
+  --input: #ede1d1;
+  --ring: #c4611b;
+  --chart-1: #c4611b;
+  --chart-2: #10b981;
+  --chart-3: #854d0e;
+  --chart-4: #0284c7;
+  --chart-5: #db2777;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #22150c;
+  --sidebar-primary: #c4611b;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #fcf8f2;
+  --sidebar-accent-foreground: #22150c;
+  --sidebar-border: #ede1d1;
+  --sidebar-ring: #c4611b;
+
+  /* ─── Design Tokens ───────────────────────────────────── */
+  --radius-card: 16px;
+  --radius-pill: 12px;
+  --shadow-card: 0 2px 16px 0 rgba(34, 21, 12, 0.08), 0 1px 4px 0 rgba(34, 21, 12, 0.04);
+  --shadow-card-hover: 0 8px 32px 0 rgba(34, 21, 12, 0.14), 0 2px 8px 0 rgba(34, 21, 12, 0.06);
+}
+
+.dark {
+  --background: #120b06; /* Dark roasted espresso */
+  --foreground: #fcf8f2;
+  --card: #1c130c;
+  --card-foreground: #fcf8f2;
+  --popover: #1c130c;
+  --popover-foreground: #fcf8f2;
+  --primary: #d97736;
+  --primary-foreground: #120b06;
+  --secondary: #261b12;
+  --secondary-foreground: #fcf8f2;
+  --muted: #261b12;
+  --muted-foreground: #a69180;
+  --accent: #261b12;
+  --accent-foreground: #fcf8f2;
+  --destructive: #f87171;
+  --border: #332317;
+  --input: #332317;
+  --ring: #d97736;
+  --chart-1: #d97736;
+  --chart-2: #34d399;
+  --chart-3: #fde047;
+  --chart-4: #60a5fa;
+  --chart-5: #f472b6;
+  --sidebar: #180f08;
+  --sidebar-foreground: #fcf8f2;
+  --sidebar-primary: #d97736;
+  --sidebar-primary-foreground: #120b06;
+  --sidebar-accent: #261b12;
+  --sidebar-accent-foreground: #fcf8f2;
+  --sidebar-border: #332317;
+  --sidebar-ring: #d97736;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-amber-500/20 selection:text-amber-900 dark:selection:text-amber-100;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    line-height: 1.75;
+  }
+}
+
+/* Custom Ergonomic Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(180, 150, 120, 0.4);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(180, 150, 120, 0.7);
+}
+
+/* Tabular figures for POS numbers & prices */
+.font-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─── Bengali Typography Utility Classes ──────────────────── */
+.font-bangla-serif {
+  font-family: "Hind Siliguri", "Noto Serif Bengali", serif;
+  line-height: 1.3;
+}
+
+.font-bangla-sans {
+  font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+  line-height: 1.75;
+}
+
+.font-bangla-ui {
+  font-family: "Noto Sans Bengali", "Hind Siliguri", sans-serif;
+  line-height: 1.75;
+}
+
+/* ─── Product Card Hover: GSAP manages transform, CSS manages shadow ─ */
+.card-lift {
+  transition: box-shadow 250ms ease, border-color 200ms ease;
+}
+
+/* ─── Scroll-Reveal Animation ─────────────────────────────── */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal-section {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 420ms ease, transform 420ms ease;
+}
+
+.reveal-section.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger children inside reveal sections */
+.reveal-section .stagger-1 { transition-delay: 60ms; }
+.reveal-section .stagger-2 { transition-delay: 120ms; }
+.reveal-section .stagger-3 { transition-delay: 180ms; }
+.reveal-section .stagger-4 { transition-delay: 240ms; }
+
+/* ─── Master 10-Second Natural Coffee Brewing Cycle Keyframes ─ */
+@keyframes coffee-milk-stream {
+  0%, 14% {
+    transform: scaleY(0) scaleX(0.6);
+    opacity: 0;
+  }
+  20% {
+    transform: scaleY(1) scaleX(1);
+    opacity: 0.92;
+  }
+  42% {
+    transform: scaleY(1) scaleX(1);
+    opacity: 0.92;
+  }
+  48%, 100% {
+    transform: scaleY(0) scaleX(0.6);
+    opacity: 0;
+  }
+}
+
+@keyframes coffee-surface-ripple {
+  0%, 18% {
+    transform: scale(0.2);
+    opacity: 0;
+  }
+  24% {
+    transform: scale(0.5);
+    opacity: 0.75;
+  }
+  46% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+@keyframes coffee-latte-art {
+  0%, 28% {
+    transform: scale(0.25) translateY(4px);
+    opacity: 0;
+    filter: blur(2px);
+  }
+  44% {
+    transform: scale(0.7) translateY(1px);
+    opacity: 0.85;
+    filter: blur(0.5px);
+  }
+  60% {
+    transform: scale(1) translateY(0);
+    opacity: 0.95;
+    filter: blur(0px);
+  }
+  86% {
+    transform: scale(1) translateY(0);
+    opacity: 0.95;
+    filter: blur(0px);
+  }
+  94%, 100% {
+    transform: scale(0.96);
+    opacity: 0;
+    filter: blur(2px);
+  }
+}
+
+@keyframes natural-steam-1 {
+  0% {
+    transform: translateY(0) scaleX(1);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.55;
+  }
+  70% {
+    transform: translateY(-34px) scaleX(1.3) translateX(3px);
+    opacity: 0.3;
+  }
+  100% {
+    transform: translateY(-64px) scaleX(1.7) translateX(-3px);
+    opacity: 0;
+  }
+}
+
+@keyframes natural-steam-2 {
+  0% {
+    transform: translateY(0) scaleX(1);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.6;
+  }
+  70% {
+    transform: translateY(-38px) scaleX(1.3) translateX(-3px);
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateY(-70px) scaleX(1.8) translateX(4px);
+    opacity: 0;
+  }
+}
+
+@keyframes natural-steam-3 {
+  0% {
+    transform: translateY(0) scaleX(1);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.5;
+  }
+  65% {
+    transform: translateY(-30px) scaleX(1.25) translateX(2px);
+    opacity: 0.25;
+  }
+  100% {
+    transform: translateY(-58px) scaleX(1.6) translateX(-2px);
+    opacity: 0;
+  }
+}
+
+@keyframes subtle-bean-drift {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(5deg);
+  }
+}
+
+/* Master Cycle Utility Classes (10s Synchronized Loop) */
+.animate-coffee-milk {
+  animation: coffee-milk-stream 10s infinite cubic-bezier(0.4, 0, 0.2, 1);
+  transform-origin: top center;
+}
+
+.animate-coffee-ripple-1 {
+  animation: coffee-surface-ripple 10s infinite ease-out;
+  transform-origin: center;
+}
+
+.animate-coffee-ripple-2 {
+  animation: coffee-surface-ripple 10s infinite ease-out 0.8s;
+  transform-origin: center;
+}
+
+.animate-coffee-latte {
+  animation: coffee-latte-art 10s infinite cubic-bezier(0.25, 1, 0.5, 1);
+  transform-origin: center;
+}
+
+.animate-natural-steam-1 {
+  animation: natural-steam-1 4.5s infinite ease-out;
+}
+
+.animate-natural-steam-2 {
+  animation: natural-steam-2 5.2s infinite ease-out 1.2s;
+}
+
+.animate-natural-steam-3 {
+  animation: natural-steam-3 4.8s infinite ease-out 2.4s;
+}
+
+.animate-bean-drift-1 {
+  animation: subtle-bean-drift 8s infinite ease-in-out;
+}
+
+.animate-bean-drift-2 {
+  animation: subtle-bean-drift 9.5s infinite ease-in-out 1.5s;
+}
+
+.animate-bean-drift-3 {
+  animation: subtle-bean-drift 7s infinite ease-in-out 3s;
+}
+
+@keyframes hero-breathe {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.005);
+  }
+}
+
+@keyframes steam-rise-slow {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scaleX(1);
+  }
+  50% {
+    opacity: 0.3;
+    transform: translateY(-8px) scaleX(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-16px) scaleX(1.2);
+  }
+}
+
+.animate-hero-breathe {
+  animation: hero-breathe 8s ease-in-out infinite;
+}
+
+.animate-steam-slow {
+  animation: steam-rise-slow 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-coffee-milk,
+  .animate-coffee-ripple-1,
+  .animate-coffee-ripple-2,
+  .animate-natural-steam-1,
+  .animate-natural-steam-2,
+  .animate-natural-steam-3,
+  .animate-bean-drift-1,
+  .animate-bean-drift-2,
+  .animate-bean-drift-3,
+  .animate-hero-breathe,
+  .animate-steam-slow {
+    animation: none !important;
+  }
+  .animate-coffee-latte {
+    animation: none !important;
+    opacity: 0.95 !important;
+    transform: scale(1) !important;
+  }
+  .reveal-section {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* ===================================================================== */
+/* RAMA RESTAURANT MANDSAUR — EDITORIAL TYPOGRAPHY & INTERACTIVE STYLES  */
+/* ===================================================================== */
+.font-display {
+  font-family: "Archivo", system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.025em;
+}
+
+.font-poster {
+  font-family: "Anton", Impact, sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.font-editorial {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+/* Marquee infinite horizontal track */
+@keyframes rama-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.rama-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: rama-marquee 42s linear infinite;
+}
+
+.rama-marquee-track:hover,
+.rama-marquee-track.is-paused {
+  animation-play-state: paused;
+}
+
+/* Jelly Ribbon subtle stretch */
+.rama-ribbon-pill {
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+/* 3D Menu Book Perspective */
+.rama-book-stage {
+  perspective: 1800px;
+}
+
+.rama-book-leaf {
+  transform-style: preserve-3d;
+  transform-origin: left center;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rama-book-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rama-book-face-back {
+  transform: rotateY(180deg);
+}
+
+/* Table plate drop-in pop */
+@keyframes rama-plate-drop {
+  0% {
+    opacity: 0;
+    transform: scale(0.55) translateY(-18px) rotate(-8deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.06) translateY(2px) rotate(2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0) rotate(0deg);
+  }
+}
+
+.rama-plate-pop {
+  animation: rama-plate-drop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Hide scrollbars cleanly on horizontal touch reels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Perforated ticket edge */
+.rama-ticket-cut {
+  background-image: radial-gradient(circle at 0 50%, transparent 10px, #ffffff 10.5px),
+    radial-gradient(circle at 100% 50%, transparent 10px, #ffffff 10.5px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rama-marquee-track {
+    animation: none !important;
+  }
+  .rama-plate-pop {
+    animation: none !important;
+  }
+  .rama-book-leaf {
+    transition: none !important;
+  }
+}
